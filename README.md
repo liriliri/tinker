@@ -44,344 +44,344 @@ TINKER integrates a rich set of high-quality built-in plugins to help you effici
       <th>Code Image</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/calculation_pad.png"/></th>
-      <th><img src="https://tinker.liriliri.io/code_image.png"/></th>
+      <th><img src="./plugins/tinker-calculation-pad/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-code-image/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Switch Hosts</th>
       <th>Image Compressor</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/hosts.png"/></th>
-      <th><img src="https://tinker.liriliri.io/image_compressor.png"/></th>
+      <th><img src="./plugins/tinker-hosts/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-image-compressor/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Image Cropper</th>
       <th>JSON Editor</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/image_cropper.png"/></th>
-      <th><img src="https://tinker.liriliri.io/json_editor.png"/></th>
+      <th><img src="./plugins/tinker-image-cropper/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-json-editor/screenshot.png"/></th>
     </tr>
     <tr>
       <th>QR Code</th>
       <th>RegExp</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/qrcode.png"/></th>
-      <th><img src="https://tinker.liriliri.io/regexp.png"/></th>
+      <th><img src="./plugins/tinker-qrcode/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-regexp/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Color</th>
       <th>Markdown Editor</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/color.png"/></th>
-      <th><img src="https://tinker.liriliri.io/markdown_editor.png"/></th>
+      <th><img src="./plugins/tinker-color/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-markdown-editor/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Timestamp Converter</th>
       <th>Text Diff</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/timestamp.png"/></th>
-      <th><img src="https://tinker.liriliri.io/text_diff.png"/></th>
+      <th><img src="./plugins/tinker-timestamp/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-text-diff/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Hex Editor</th>
       <th>Password Generator</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/hex_editor.png"/></th>
-      <th><img src="https://tinker.liriliri.io/password_generator.png"/></th>
+      <th><img src="./plugins/tinker-hex-editor/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-password-generator/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Pomodoro</th>
       <th>Whiteboard</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/pomodoro.png"/></th>
-      <th><img src="https://tinker.liriliri.io/whiteboard.png"/></th>
+      <th><img src="./plugins/tinker-pomodoro/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-whiteboard/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Clipboard</th>
       <th>Code Formatter</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/clipboard.png"/></th>
-      <th><img src="https://tinker.liriliri.io/code_formatter.png"/></th>
+      <th><img src="./plugins/tinker-clipboard/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-code-formatter/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Hash</th>
       <th>Unit Converter</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/hash.png"/></th>
-      <th><img src="https://tinker.liriliri.io/unit_converter.png"/></th>
+      <th><img src="./plugins/tinker-hash/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-unit-converter/screenshot.png"/></th>
     </tr>
     <tr>
       <th>PDF</th>
       <th>Text Encoder</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/pdf.png"/></th>
-      <th><img src="https://tinker.liriliri.io/text_encoder.png"/></th>
+      <th><img src="./plugins/tinker-pdf/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-text-encoder/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Password Manager</th>
       <th>Todo</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/password_manager.png"/></th>
-      <th><img src="https://tinker.liriliri.io/todo.png"/></th>
+      <th><img src="./plugins/tinker-password-manager/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-todo/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Base64</th>
       <th>Photo Collage</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/base64.png"/></th>
-      <th><img src="https://tinker.liriliri.io/photo_collage.png"/></th>
+      <th><img src="./plugins/tinker-base64/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-photo-collage/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Calculator</th>
       <th>Voice Recorder</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/calculator.png"/></th>
-      <th><img src="https://tinker.liriliri.io/voice_recorder.png"/></th>
+      <th><img src="./plugins/tinker-calculator/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-voice-recorder/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Clock</th>
       <th>Image Annotator</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/clock.png"/></th>
-      <th><img src="https://tinker.liriliri.io/image_annotator.png"/></th>
+      <th><img src="./plugins/tinker-clock/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-image-annotator/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Calendar</th>
       <th>Camera</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/calendar.png"/></th>
-      <th><img src="https://tinker.liriliri.io/camera.png"/></th>
+      <th><img src="./plugins/tinker-calendar/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-camera/screenshot.png"/></th>
     </tr>
     <tr>
       <th>System Info</th>
       <th>Process Killer</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/system_info.png"/></th>
-      <th><img src="https://tinker.liriliri.io/process_killer.png"/></th>
+      <th><img src="./plugins/tinker-system-info/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-process-killer/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Mind Map</th>
       <th>Media Compressor</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/mind_map.png"/></th>
-      <th><img src="https://tinker.liriliri.io/media_compressor.png"/></th>
+      <th><img src="./plugins/tinker-mind-map/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-media-compressor/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Media Converter</th>
       <th>Notepad</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/media_converter.png"/></th>
-      <th><img src="https://tinker.liriliri.io/notepad.png"/></th>
+      <th><img src="./plugins/tinker-media-converter/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-notepad/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Timer</th>
       <th>RSS Reader</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/timer.png"/></th>
-      <th><img src="https://tinker.liriliri.io/rss_reader.png"/></th>
+      <th><img src="./plugins/tinker-timer/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-rss-reader/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Config Editor</th>
       <th>Audio Editor</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/config_editor.png"/></th>
-      <th><img src="https://tinker.liriliri.io/audio_editor.png"/></th>
+      <th><img src="./plugins/tinker-config-editor/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-audio-editor/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Authenticator</th>
       <th>AI Chat</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/authenticator.png"/></th>
-      <th><img src="https://tinker.liriliri.io/ai_chat.png"/></th>
+      <th><img src="./plugins/tinker-authenticator/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-ai-chat/screenshot.png"/></th>
     </tr>
     <tr>
       <th>AI Assistant</th>
       <th>Disk Usage</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/ai_assistant.png"/></th>
-      <th><img src="https://tinker.liriliri.io/disk_usage.png"/></th>
+      <th><img src="./plugins/tinker-ai-assistant/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-disk-usage/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Renamer</th>
       <th>HTTP Request</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/renamer.png"/></th>
-      <th><img src="https://tinker.liriliri.io/http_request.png"/></th>
+      <th><img src="./plugins/tinker-renamer/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-http-request/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Video Player</th>
       <th>Duplicate Cleaner</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/video_player.png"/></th>
-      <th><img src="https://tinker.liriliri.io/duplicate_cleaner.png"/></th>
+      <th><img src="./plugins/tinker-video-player/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-duplicate-cleaner/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Large File Cleaner</th>
       <th>Stickies</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/large_file.png"/></th>
-      <th><img src="https://tinker.liriliri.io/stickies.png"/></th>
+      <th><img src="./plugins/tinker-large-file/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-stickies/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Downloader</th>
       <th>Browser</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/downloader.png"/></th>
-      <th><img src="https://tinker.liriliri.io/browser.png"/></th>
+      <th><img src="./plugins/tinker-downloader/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-browser/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Float</th>
       <th>Cleaner</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/float.png"/></th>
-      <th><img src="https://tinker.liriliri.io/cleaner.png"/></th>
+      <th><img src="./plugins/tinker-float/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-cleaner/screenshot.png"/></th>
     </tr>
     <tr>
       <th>File Search</th>
       <th>Music Player</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/file_search.png"/></th>
-      <th><img src="https://tinker.liriliri.io/music_player.png"/></th>
+      <th><img src="./plugins/tinker-file-search/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-music-player/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Web Runner</th>
       <th>Terminal</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/web_runner.png"/></th>
-      <th><img src="https://tinker.liriliri.io/terminal.png"/></th>
+      <th><img src="./plugins/tinker-web-runner/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-terminal/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Code Editor</th>
       <th>System Monitor</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/code_editor.png"/></th>
-      <th><img src="https://tinker.liriliri.io/system_monitor.png"/></th>
+      <th><img src="./plugins/tinker-code-editor/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-system-monitor/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Text Search</th>
       <th>Git</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/text_search.png"/></th>
-      <th><img src="https://tinker.liriliri.io/git.png"/></th>
+      <th><img src="./plugins/tinker-text-search/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-git/screenshot.png"/></th>
     </tr>
     <tr>
       <th>File Explorer</th>
       <th>Photo Viewer</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/file_explorer.png"/></th>
-      <th><img src="https://tinker.liriliri.io/photo_viewer.png"/></th>
+      <th><img src="./plugins/tinker-file-explorer/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-photo-viewer/screenshot.png"/></th>
     </tr>
     <tr>
       <th>File Shredder</th>
       <th>Photo Develop</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/file_shredder.png"/></th>
-      <th><img src="https://tinker.liriliri.io/photo_develop.png"/></th>
+      <th><img src="./plugins/tinker-file-shredder/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-photo-develop/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Anniversary</th>
       <th>Image Splitter</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/anniversary.png"/></th>
-      <th><img src="https://tinker.liriliri.io/image_splitter.png"/></th>
+      <th><img src="./plugins/tinker-anniversary/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-image-splitter/screenshot.png"/></th>
     </tr>
     <tr>
       <th>SFTP</th>
       <th>Reader</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/sftp.png"/></th>
-      <th><img src="https://tinker.liriliri.io/reader.png"/></th>
+      <th><img src="./plugins/tinker-sftp/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-reader/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Image Effect</th>
       <th>Code Diagram</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/image_effect.png"/></th>
-      <th><img src="https://tinker.liriliri.io/code_diagram.png"/></th>
+      <th><img src="./plugins/tinker-image-effect/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-code-diagram/screenshot.png"/></th>
     </tr>
     <tr>
       <th>WebSocket</th>
       <th>Archive</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/websocket.png"/></th>
-      <th><img src="https://tinker.liriliri.io/archive.png"/></th>
+      <th><img src="./plugins/tinker-websocket/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-archive/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Resume</th>
       <th>Video Cropper</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/resume.png"/></th>
-      <th><img src="https://tinker.liriliri.io/video_cropper.png"/></th>
+      <th><img src="./plugins/tinker-resume/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-video-cropper/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Screen Recorder</th>
       <th>Media Splitter</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/screen_recorder.png"/></th>
-      <th><img src="https://tinker.liriliri.io/media_splitter.png"/></th>
+      <th><img src="./plugins/tinker-screen-recorder/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-media-splitter/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Hotkeys</th>
       <th>Pie Menu</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/hotkeys.png"/></th>
-      <th><img src="https://tinker.liriliri.io/pie_menu.png"/></th>
+      <th><img src="./plugins/tinker-hotkeys/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-pie-menu/screenshot.png"/></th>
     </tr>
     <tr>
       <th>Habit</th>
       <th>Web Apps</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/habit.png"/></th>
-      <th><img src="https://tinker.liriliri.io/webapp.png"/></th>
+      <th><img src="./plugins/tinker-habit/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-webapp/screenshot.png"/></th>
     </tr>
     <tr>
       <th>AI Image</th>
       <th>Screenshot Mockup</th>
     </tr>
     <tr>
-      <th><img src="https://tinker.liriliri.io/ai_image.png"/></th>
-      <th><img src="https://tinker.liriliri.io/screenshot_mockup.png"/></th>
+      <th><img src="./plugins/tinker-ai-image/screenshot.png"/></th>
+      <th><img src="./plugins/tinker-screenshot-mockup/screenshot.png"/></th>
     </tr>
   </tbody>
 </table>

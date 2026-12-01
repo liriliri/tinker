@@ -47,6 +47,15 @@ await $`npm run build:renderer`
 
 await $`npm run build:plugin`
 await fs.remove('dist/plugins')
+
+// Files that only make sense in the repository and should not be shipped
+const excludedRootFiles = ['index.html', 'readme.md', 'screenshot.png']
+
+function isExcludedRootFile(pluginSrc, src) {
+  const relativePath = path.relative(pluginSrc, src)
+  return contain(excludedRootFiles, relativePath.toLowerCase())
+}
+
 const files = await fs.readdir('plugins', { withFileTypes: true })
 for (let i = 0, len = files.length; i < len; i++) {
   const file = files[i]
@@ -77,7 +86,7 @@ for (let i = 0, len = files.length; i < len; i++) {
             return false
           }
 
-          if (path.relative(pluginSrc, src) === 'index.html') {
+          if (isExcludedRootFile(pluginSrc, src)) {
             return false
           }
 
@@ -85,7 +94,8 @@ for (let i = 0, len = files.length; i < len; i++) {
         },
       })
     } else if (file.name === 'vendor') {
-      await fs.copy('plugins/vendor', 'dist/plugins/vendor', {
+      const vendorSrc = 'plugins/vendor'
+      await fs.copy(vendorSrc, 'dist/plugins/vendor', {
         filter(src) {
           const basename = path.basename(src)
 
@@ -93,6 +103,9 @@ for (let i = 0, len = files.length; i < len; i++) {
             return false
           }
           if (endWith(basename, '.ts')) {
+            return false
+          }
+          if (isExcludedRootFile(vendorSrc, src)) {
             return false
           }
 
