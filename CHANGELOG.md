@@ -1,3 +1,9 @@
+## v3.7.0 (1 Dec 2026)
+
+* feat: add icon maker
+* feat: improve ai provider configuration
+* feat: appimage support
+
 ## v3.6.0 (22 Nov 2026)
 
 * feat: add gif maker

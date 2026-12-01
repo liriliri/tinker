@@ -159,6 +159,20 @@ export const marketplacePlugins: IMarketplacePlugin[] = [
     },
   },
   {
+    id: 'tinker-battle-tank',
+    name: 'Battle Tank',
+    description:
+      'Classic Battle City rebuilt in 3D — defend the eagle, upgrade your tank, outplay the AI.',
+    icon: 'tinker-battle-tank.png',
+    category: 'entertainment',
+    locales: {
+      'zh-CN': {
+        name: '坦克大战',
+        description: '经典坦克大战 3D 复刻——守护老鹰基地，升级坦克，与电脑敌军对战！',
+      },
+    },
+  },
+  {
     id: 'tinker-bg-remover',
     name: 'Background Remover',
     description: 'Remove image backgrounds locally with AI',
