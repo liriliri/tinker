@@ -34,10 +34,18 @@ export default observer(function Toolbar({ onNew, onOpen }: ToolbarProps) {
 
   return (
     <ToolbarRoot>
-      <ToolbarButton onClick={onNew} title={t('newGif')}>
+      <ToolbarButton
+        onClick={onNew}
+        title={t('newGif')}
+        disabled={store.loading}
+      >
         <FilePlus size={TOOLBAR_ICON_SIZE} />
       </ToolbarButton>
-      <ToolbarButton onClick={onOpen} title={t('openGif')}>
+      <ToolbarButton
+        onClick={onOpen}
+        title={t('openGif')}
+        disabled={store.loading}
+      >
         <FolderOpen size={TOOLBAR_ICON_SIZE} />
       </ToolbarButton>
       <ToolbarSeparator />

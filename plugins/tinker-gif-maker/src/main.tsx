@@ -138,14 +138,17 @@ const App = observer(function App() {
         onDrop={(e) => void handleDrop(e)}
       >
         <Toolbar onNew={handleNew} onOpen={() => void handleOpen()} />
-        <FramePreview />
-        <FrameList />
-        {store.loading && (
+        {store.loading ? (
           <div
-            className={`absolute inset-0 z-20 flex items-center justify-center ${tw.bg.primary}/80`}
+            className={`flex-1 flex items-center justify-center ${tw.bg.secondary}`}
           >
             <LoadingCircle />
           </div>
+        ) : (
+          <>
+            <FramePreview />
+            <FrameList />
+          </>
         )}
         <NewSizeDialog
           open={newDialogOpen}

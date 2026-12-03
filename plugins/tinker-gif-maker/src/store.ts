@@ -127,14 +127,10 @@ class Store extends BaseStore {
     this.applyDecoded([frame], frame.width, frame.height, 'Untitled.gif')
   }
 
-  private async loadGifData(data: Uint8Array, fileName: string, filePath = '') {
+  private async withLoading<T>(task: () => Promise<T>): Promise<T> {
     this.loading = true
-    this.stopPlayback()
     try {
-      const { frames, width, height } = await decodeGif(data)
-      runInAction(() => {
-        this.applyDecoded(frames, width, height, fileName, filePath)
-      })
+      return await task()
     } finally {
       runInAction(() => {
         this.loading = false
@@ -142,21 +138,35 @@ class Store extends BaseStore {
     }
   }
 
+  private async loadGifData(data: Uint8Array, fileName: string, filePath = '') {
+    const { frames, width, height } = await decodeGif(data)
+    runInAction(() => {
+      this.applyDecoded(frames, width, height, fileName, filePath)
+    })
+  }
+
   async openPath(path: string) {
-    const data = new Uint8Array(await tinker.readFile(path))
-    await this.loadGifData(data, splitPath(path).name || path, path)
+    if (this.loading) return
+    await this.withLoading(async () => {
+      this.stopPlayback()
+      const data = await tinker.readFile(path)
+      await this.loadGifData(data, splitPath(path).name || path, path)
+    })
   }
 
   async openFromFile(file: File, path?: string) {
-    const data = new Uint8Array(await file.arrayBuffer())
-    await this.loadGifData(data, file.name || 'Untitled.gif', path || '')
+    if (this.loading) return
+    await this.withLoading(async () => {
+      this.stopPlayback()
+      const data = new Uint8Array(await file.arrayBuffer())
+      await this.loadGifData(data, file.name || 'Untitled.gif', path || '')
+    })
   }
 
   async addFramesFromFiles(files: File[]) {
     if (!this.hasProject || isEmpty(files)) return
-    this.stopPlayback()
-    this.loading = true
-    try {
+    await this.withLoading(async () => {
+      this.stopPlayback()
       const delay = this.currentFrame?.delay
       const frames: GifFrame[] = []
       for (const file of files) {
@@ -172,24 +182,19 @@ class Store extends BaseStore {
       runInAction(() => {
         this.insertFrames(frames, this.selectedIndex + 1)
       })
-    } finally {
-      runInAction(() => {
-        this.loading = false
-      })
-    }
+    })
   }
 
   async replaceSelectedFrame(file: File) {
-    if (!this.currentFrame) return
-    this.stopPlayback()
-    this.loading = true
-    try {
-      const delay = this.currentFrame.delay
+    const frame = this.currentFrame
+    if (!frame) return
+    await this.withLoading(async () => {
+      this.stopPlayback()
       const created = await createFrameFromFile(
         file,
         this.width,
         this.height,
-        delay,
+        frame.delay,
         this.backgroundColor
       )
       runInAction(() => {
@@ -201,11 +206,7 @@ class Store extends BaseStore {
         this.frames = next
         revokeFrameUrls([old, ...created.slice(1)])
       })
-    } finally {
-      runInAction(() => {
-        this.loading = false
-      })
-    }
+    })
   }
 
   deleteSelectedFrame() {

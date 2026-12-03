@@ -168,7 +168,8 @@ export const marketplacePlugins: IMarketplacePlugin[] = [
     locales: {
       'zh-CN': {
         name: '坦克大战',
-        description: '经典坦克大战 3D 复刻——守护老鹰基地，升级坦克，与电脑敌军对战！',
+        description:
+          '经典坦克大战 3D 复刻——守护老鹰基地，升级坦克，与电脑敌军对战！',
       },
     },
   },
