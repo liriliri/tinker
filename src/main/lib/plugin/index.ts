@@ -1,4 +1,8 @@
-import { IpcGetFileIcon, IpcClearPluginCache } from 'common/types'
+import {
+  IpcGetFileIcon,
+  IpcClearPluginCache,
+  ISetCaptureSourceOptions,
+} from 'common/types'
 import { handleEvent } from 'share/main/lib/util'
 import { cleanUserAgent } from '../util'
 import * as mcp from '../mcp'
@@ -7,7 +11,7 @@ import fs from 'fs-extra'
 import startWith from 'licia/startWith'
 import { ipcMain, Notification, session } from 'electron'
 import { getClipboardFilePaths } from '../clipboard'
-import { captureScreen, getCaptureSources } from './screen'
+import * as screen from './screen'
 import { getFileIcon as getFileIconBuffer } from '../fileIcon'
 import PQueue from 'p-queue'
 import toNum from 'licia/toNum'
@@ -93,6 +97,7 @@ export function init() {
   pluginWebview.init()
   pluginTerminal.init()
   pluginRecorder.init()
+  screen.init()
   mcp.init()
   handleEvent('getPlugins', getPlugins)
   handleEvent('hasPlugin', async (id: string) => {
@@ -120,8 +125,14 @@ export function init() {
   handleEvent('clearPluginCache', clearPluginCache)
   handleEvent('preparePluginView', preparePluginView)
   handleEvent('getRunningPlugins', getRunningPlugins)
-  handleEvent('captureScreen', captureScreen)
-  handleEvent('getCaptureSources', getCaptureSources)
+  handleEvent('captureScreen', screen.captureScreen)
+  handleEvent('getCaptureSources', screen.getCaptureSources)
+  ipcMain.handle(
+    'setCaptureSource',
+    (event, options: ISetCaptureSourceOptions) => {
+      screen.setCaptureSource(event.sender.id, options)
+    }
+  )
   handleEvent('pluginGetFileIcon', getFileIcon)
   ipcMain.handle('showPluginNotification', (event, body: string) => {
     if (!Notification.isSupported()) {

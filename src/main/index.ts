@@ -11,6 +11,7 @@ import * as terminal from 'share/main/window/terminal'
 import * as autoLaunch from 'share/main/lib/autoLaunch'
 import * as dock from './lib/dock'
 import noop from 'licia/noop'
+import isMac from 'licia/isMac'
 import { getSettingsStore } from './lib/store'
 import * as shortcut from './lib/shortcut'
 import * as mouse from './lib/mouse'
@@ -51,6 +52,15 @@ protocol.registerSchemesAsPrivileged([
     },
   },
 ])
+
+if (isMac) {
+  // Enable Chromium's macOS system audio loopback, required to capture
+  // system sound together with the screen when using getDisplayMedia.
+  app.commandLine.appendSwitch(
+    'enable-features',
+    'MacLoopbackAudioForScreenShare,MacSckSystemAudioLoopbackOverride'
+  )
+}
 
 cli.init()
 

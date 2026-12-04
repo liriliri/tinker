@@ -3,7 +3,7 @@ import find from 'licia/find'
 import isMac from 'licia/isMac'
 import i18n from 'i18next'
 import toast from 'react-hot-toast'
-import BaseStore from 'share/store/Base'
+import BaseStore, { storage } from 'share/store/Base'
 import {
   closeKeyOverlayWindow,
   getKeyOverlayWindow,
@@ -12,6 +12,8 @@ import {
 
 type SourceType = 'screen' | 'window'
 type RecorderState = 'idle' | 'recording' | 'preview'
+
+const STORAGE_CAPTURE_AUDIO = 'captureAudio'
 
 class Store extends BaseStore {
   sourceType: SourceType = 'screen'
@@ -23,6 +25,8 @@ class Store extends BaseStore {
   currentRecordingDuration = 0
   recordedBlob: Blob | null = null
   keyOverlayOpen = false
+  captureAudio =
+    storage.get<boolean | undefined>(STORAGE_CAPTURE_AUDIO) !== false
 
   private recordingTimer: ReturnType<typeof setInterval> | null = null
 
@@ -41,6 +45,11 @@ class Store extends BaseStore {
 
   get canRecord() {
     return !!this.selectedId && this.recorderState === 'idle'
+  }
+
+  setCaptureAudio(enabled: boolean) {
+    this.captureAudio = enabled
+    storage.set(STORAGE_CAPTURE_AUDIO, enabled)
   }
 
   setSelectedId(id: string) {

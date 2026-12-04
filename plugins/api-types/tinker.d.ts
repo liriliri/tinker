@@ -41,6 +41,13 @@ declare global {
       types?: Array<'screen' | 'window'>
     }
 
+    interface SetCaptureSourceOptions {
+      /** Source id returned by `getCaptureSources` */
+      sourceId: string
+      /** Capture system (loopback) audio together with the video */
+      audio?: boolean
+    }
+
     interface FFmpegProgress {
       /** e.g., "1024kbits/s" */
       bitrate: string
@@ -525,6 +532,16 @@ declare global {
     getCaptureSources(
       options?: tinker.GetCaptureSourcesOptions
     ): Promise<tinker.CaptureSource[]>
+
+    /**
+     * Select the source granted to the next `getDisplayMedia` call.
+     * Call it right before `navigator.mediaDevices.getDisplayMedia()` so the
+     * main process knows which screen or window to share.
+     *
+     * With `audio: true` the system audio is captured together with the
+     * video (loopback). Without it the recording has no sound.
+     */
+    setCaptureSource(options: tinker.SetCaptureSourceOptions): Promise<void>
 
     /**
      * Get the icon for a file or file extension.

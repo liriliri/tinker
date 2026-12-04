@@ -522,6 +522,7 @@ export function injectApi(options?: { context?: 'preload' | 'renderer' }) {
     getClipboardFilePaths: _tinker.getClipboardFilePaths,
     captureScreen: _tinker.captureScreen,
     getCaptureSources: _tinker.getCaptureSources,
+    setCaptureSource: _tinker.setCaptureSource,
     setTitle: _tinker.setTitle,
     readFile: _tinker.readFile,
     writeFile: _tinker.writeFile,

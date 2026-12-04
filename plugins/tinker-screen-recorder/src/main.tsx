@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import dateFormat from 'licia/dateFormat'
+import isMac from 'licia/isMac'
 import toast from 'react-hot-toast'
 import { ToasterProvider } from 'share/components/Toaster'
 import { tw } from 'share/theme'
@@ -36,14 +37,27 @@ const App = observer(function App() {
     if (!store.selectedId) return
     try {
       const recorder = new ScreenRecorder()
-      await recorder.start(store.selectedId)
+      const result = await recorder.start(store.selectedId, {
+        audio: store.captureAudio,
+        onAudioLost: () => toast.error(t('systemAudioInterrupted')),
+      })
       recorderRef.current = recorder
       setLiveStream(recorder.getStream())
       await tinker.setBackgroundThrottling(false)
       store.startRecording()
+      if (store.captureAudio && !result.hasAudio) {
+        toast.error(t('systemAudioUnavailable'))
+      }
     } catch (err) {
       console.error(err)
-      toast.error(t('failedToStart'))
+      const denied =
+        typeof err === 'object' &&
+        err !== null &&
+        'name' in err &&
+        err.name === 'NotAllowedError'
+      toast.error(
+        denied && isMac ? t('screenPermissionRequired') : t('failedToStart')
+      )
     }
   }
 

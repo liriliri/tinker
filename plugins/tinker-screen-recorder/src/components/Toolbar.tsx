@@ -1,6 +1,13 @@
 import { observer } from 'mobx-react-lite'
 import { useTranslation } from 'react-i18next'
-import { Keyboard, Monitor, PanelTop, RotateCw } from 'lucide-react'
+import {
+  Keyboard,
+  Monitor,
+  PanelTop,
+  RotateCw,
+  Volume2,
+  VolumeX,
+} from 'lucide-react'
 import { tw } from 'share/theme'
 import { mediaDurationFormat } from 'share/lib/util'
 import {
@@ -67,6 +74,19 @@ export default observer(function ToolbarComponent({
         onClick={() => void store.toggleKeyOverlay()}
       >
         <Keyboard size={TOOLBAR_ICON_SIZE} />
+      </ToolbarButton>
+      <ToolbarButton
+        title={t('systemAudio')}
+        variant="toggle"
+        active={store.captureAudio}
+        disabled={disabled}
+        onClick={() => store.setCaptureAudio(!store.captureAudio)}
+      >
+        {store.captureAudio ? (
+          <Volume2 size={TOOLBAR_ICON_SIZE} />
+        ) : (
+          <VolumeX size={TOOLBAR_ICON_SIZE} />
+        )}
       </ToolbarButton>
       <ToolbarSpacer />
       {!isPreview && (

@@ -5,6 +5,8 @@ import max from 'licia/max'
 import now from 'licia/now'
 
 const MIME_TYPES = [
+  'video/webm;codecs=vp9,opus',
+  'video/webm;codecs=vp8,opus',
   'video/webm;codecs=vp9',
   'video/webm;codecs=vp8',
   'video/webm',
@@ -19,31 +21,46 @@ function pickMimeType() {
   )
 }
 
+export interface StartOptions {
+  /** Capture the system audio together with the video */
+  audio?: boolean
+  /** Called when the audio track is interrupted while recording */
+  onAudioLost?: () => void
+}
+
+export interface CaptureResult {
+  /** Whether the recording contains a live audio track */
+  hasAudio: boolean
+}
+
 export default class ScreenRecorder {
   private mediaRecorder: MediaRecorder | null = null
   private chunks: Blob[] = []
   private stream: MediaStream | null = null
   private startedAt = 0
+  private audioTrack: MediaStreamTrack | null = null
+  private onAudioLost: (() => void) | null = null
 
   getStream() {
     return this.stream
   }
 
-  async start(sourceId: string): Promise<void> {
+  private hasAudio() {
+    return !!this.audioTrack && this.audioTrack.readyState === 'live'
+  }
+
+  async start(
+    sourceId: string,
+    options: StartOptions = {}
+  ): Promise<CaptureResult> {
     this.dispose()
 
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: {
-        mandatory: {
-          chromeMediaSource: 'desktop',
-          chromeMediaSourceId: sourceId,
-          maxWidth: 3840,
-          maxHeight: 2160,
-          maxFrameRate: 60,
-        },
-      } as MediaTrackConstraints,
-    })
+    this.onAudioLost = options.onAudioLost || null
+
+    const stream = await this.captureDisplayMedia(sourceId, !!options.audio)
+
+    this.stream = stream
+    this.attachAudioTrack(stream)
 
     const mimeType = pickMimeType()
     this.mediaRecorder = new MediaRecorder(this.stream, {
@@ -60,6 +77,8 @@ export default class ScreenRecorder {
     }
 
     this.mediaRecorder.start(200)
+
+    return { hasAudio: this.hasAudio() }
   }
 
   async stop(): Promise<Blob> {
@@ -108,6 +127,12 @@ export default class ScreenRecorder {
     }
     this.mediaRecorder = null
 
+    if (this.audioTrack) {
+      this.audioTrack.onended = null
+      this.audioTrack = null
+    }
+    this.onAudioLost = null
+
     if (this.stream) {
       each(this.stream.getTracks(), (track) => track.stop())
       this.stream = null
@@ -115,5 +140,47 @@ export default class ScreenRecorder {
 
     this.chunks = []
     this.startedAt = 0
+  }
+
+  /**
+   * Captures the video and, when requested, the system audio through the
+   * standard display media API. The main process grants the loopback audio
+   * device, which is the only way to record system sound on macOS and Windows.
+   */
+  private async captureDisplayMedia(
+    sourceId: string,
+    audio: boolean
+  ): Promise<MediaStream> {
+    await tinker.setCaptureSource({ sourceId, audio })
+
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+      audio,
+      video: {
+        width: { max: 3840 },
+        height: { max: 2160 },
+        frameRate: { max: 60 },
+      },
+    })
+
+    const audioTrack = stream.getAudioTracks()[0]
+    if (audioTrack && audioTrack.readyState === 'ended') {
+      stream.removeTrack(audioTrack)
+    }
+
+    return stream
+  }
+
+  private attachAudioTrack(stream: MediaStream) {
+    const track = stream.getAudioTracks()[0]
+    if (!track) {
+      this.audioTrack = null
+      return
+    }
+
+    this.audioTrack = track
+    track.onended = () => {
+      this.audioTrack = null
+      this.onAudioLost?.()
+    }
   }
 }

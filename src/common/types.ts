@@ -116,6 +116,13 @@ export interface IGetCaptureSourcesOptions {
   types?: Array<'screen' | 'window'>
 }
 
+export interface ISetCaptureSourceOptions {
+  /** Source id returned by `getCaptureSources` */
+  sourceId: string
+  /** Capture system (loopback) audio together with the video */
+  audio?: boolean
+}
+
 export interface IDownloadOptions {
   url: string
   savePath: string
@@ -214,6 +221,9 @@ export type IpcCaptureScreen = () => Promise<string>
 export type IpcGetCaptureSources = (
   options?: IGetCaptureSourcesOptions
 ) => Promise<ICaptureSource[]>
+export type IpcSetCaptureSource = (
+  options: ISetCaptureSourceOptions
+) => Promise<void>
 export type IpcGetFileIcon = (filePath: string) => Promise<string>
 export type IpcShowPluginNotification = (body: string) => void
 export type IpcSetBackgroundThrottling = (allowed: boolean) => void

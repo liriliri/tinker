@@ -4,6 +4,7 @@ import nodeObj from 'share/preload/node'
 import {
   IpcCaptureScreen,
   IpcGetCaptureSources,
+  IpcSetCaptureSource,
   IpcGetAttachedPlugin,
   IpcGetClipboardFilePaths,
   IpcGetFileIcon,
@@ -141,6 +142,7 @@ const tinkerObj = {
   ),
   captureScreen: invoke<IpcCaptureScreen>('captureScreen'),
   getCaptureSources: invoke<IpcGetCaptureSources>('getCaptureSources'),
+  setCaptureSource: invoke<IpcSetCaptureSource>('setCaptureSource'),
   getFileIcon: invoke<IpcGetFileIcon>('pluginGetFileIcon'),
   showNotification: invoke<IpcShowPluginNotification>('showPluginNotification'),
   setBackgroundThrottling: invoke<IpcSetBackgroundThrottling>(
