@@ -21,14 +21,14 @@ function pickMimeType() {
   )
 }
 
-export interface StartOptions {
+interface StartOptions {
   /** Capture the system audio together with the video */
   audio?: boolean
   /** Called when the audio track is interrupted while recording */
   onAudioLost?: () => void
 }
 
-export interface CaptureResult {
+interface CaptureResult {
   /** Whether the recording contains a live audio track */
   hasAudio: boolean
 }

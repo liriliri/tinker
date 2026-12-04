@@ -53,29 +53,14 @@ const KEY_LABELS: Record<string, string> = {
   ScrollLock: 'Scroll',
 }
 
-function modLabel(kind: 'ctrl' | 'alt' | 'shift' | 'meta'): string {
-  if (isMac) {
-    switch (kind) {
-      case 'ctrl':
-        return '⌃'
-      case 'alt':
-        return '⌥'
-      case 'shift':
-        return '⇧'
-      case 'meta':
-        return '⌘'
-    }
-  }
-  switch (kind) {
-    case 'ctrl':
-      return 'Ctrl'
-    case 'alt':
-      return 'Alt'
-    case 'shift':
-      return 'Shift'
-    case 'meta':
-      return 'Win'
-  }
+type ModifierKind = 'ctrl' | 'alt' | 'shift' | 'meta'
+
+const MOD_LABELS: Record<ModifierKind, string> = isMac
+  ? { ctrl: '⌃', alt: '⌥', shift: '⇧', meta: '⌘' }
+  : { ctrl: 'Ctrl', alt: 'Alt', shift: 'Shift', meta: 'Win' }
+
+function modLabel(kind: ModifierKind): string {
+  return MOD_LABELS[kind]
 }
 
 function prettyModifier(key: string): string {
