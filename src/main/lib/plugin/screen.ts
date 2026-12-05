@@ -87,15 +87,15 @@ export const getCaptureSources: IpcGetCaptureSources = async (options = {}) => {
 /** Capture source requested by each web content, keyed by its id */
 const pending = new Map<number, ISetCaptureSourceOptions>()
 
+/**
+ * Resolves the web content owning the given frame.
+ *
+ * Frames must not be matched by `routingId`: it is allocated per render
+ * process, so frames from different sessions collide.
+ */
 function findWebContentsId(frame: WebFrameMain | null): number | undefined {
   if (!frame) return undefined
-  const all = webContents.getAllWebContents()
-  for (const wc of all) {
-    if (wc.mainFrame.routingId === frame.routingId) {
-      return wc.id
-    }
-  }
-  return undefined
+  return webContents.fromFrame(frame)?.id
 }
 
 export function setCaptureSource(
