@@ -264,7 +264,7 @@ Pass `rootPath` for blank-area context menu (New File / New Folder). File watchi
 
 **FilePreview** — side panel preview; images use `ImageViewer`. **PhotoViewer** — full-screen gallery; items need `id`, `title`, `width`, `height` plus `getThumbnailUrl` / `getPreviewUrl`.
 
-**PdfViewer** — controlled PDF renderer; also exports `Thumbnail` and `Outline` atoms for custom sidebars.
+**PdfViewer** — controlled PDF renderer; also exports `Thumbnail` and `Outline` atoms for custom sidebars. Pass `enableTextSelection` to lay a PDF.js text layer over the pages so their text can be selected and copied; it requires `@use 'share/styles/pdfTextLayer.scss'` in the plugin `index.scss`.
 
 **MarkdownPreview** — GFM + syntax highlighting + Mermaid diagrams (fenced `mermaid` code blocks); optional `scrollPercent` / `onScrollPercentChange` to sync with an editor.
 

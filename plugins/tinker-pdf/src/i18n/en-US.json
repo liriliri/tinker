@@ -12,14 +12,17 @@
   "outline": "Outline",
   "errorLoadPdf": "Failed to load PDF file",
   "errorGetFilePath": "Cannot get file path",
-  "loading": "Loading...",
-  "page": "Page {{pageNum}}",
-  "rendering": "Rendering...",
   "exportImages": "Export as Images",
   "exportDialogTitle": "Export as Images",
   "scale": "Scale",
   "export": "Export",
   "cancel": "Cancel",
   "exportSuccess": "Exported {{total}} images successfully",
-  "errorExport": "Failed to export images"
+  "errorExport": "Failed to export images",
+  "copySelection": "Copy",
+  "copyPageText": "Copy page text",
+  "selectAllText": "Select all text",
+  "copySuccess": "Copied to clipboard",
+  "errorCopy": "Failed to copy",
+  "errorNoText": "No text to copy on this page"
 }

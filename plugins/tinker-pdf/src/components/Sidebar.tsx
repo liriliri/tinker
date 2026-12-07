@@ -1,6 +1,7 @@
 import { observer } from 'mobx-react-lite'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import toInt from 'licia/toInt'
 import { tw } from 'share/theme'
 import { LayoutGrid, List } from 'lucide-react'
 import { Thumbnail, Outline } from 'share/components/PdfViewer'
@@ -46,7 +47,7 @@ export default observer(function Sidebar() {
 
         const ratio = viewport.width / viewport.height
         const width = THUMBNAIL_WIDTH
-        const height = (width / ratio) | 0
+        const height = toInt(width / ratio)
 
         for (let i = 1; i <= store.numPages; i++) {
           dimensions.set(i, { width, height })

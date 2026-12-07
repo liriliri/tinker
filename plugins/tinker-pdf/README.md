@@ -11,6 +11,7 @@ A PDF viewer plugin for [TINKER](https://github.com/liriliri/tinker), powered by
 - **Zoom controls** — zoom in, zoom out, and reset zoom level
 - **Thumbnail sidebar** — view page thumbnails for quick navigation
 - **Document outline** — navigate via the PDF's table of contents when available
+- **Text selection** — select the text of any document that contains text, and copy it from the right-click menu
 - **Export as images** — export all pages as PNG images with configurable scale
 - **Drag and drop** — open PDF files by dragging and dropping onto the viewer
 - **Auto fit** — automatically fits page width to the container
@@ -23,3 +24,4 @@ A PDF viewer plugin for [TINKER](https://github.com/liriliri/tinker), powered by
 4. Toggle the **sidebar** to view page thumbnails or the document outline
 5. Click a thumbnail or outline item to jump to that page
 6. Click **Export as Images** to export all pages as PNG files to a selected folder
+7. Select text on a page and right-click to copy the selection, the page text, or select all text

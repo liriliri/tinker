@@ -12,14 +12,17 @@
   "outline": "大纲",
   "errorLoadPdf": "加载 PDF 文件失败",
   "errorGetFilePath": "无法获取文件路径",
-  "loading": "加载中...",
-  "page": "第 {{pageNum}} 页",
-  "rendering": "渲染中...",
   "exportImages": "导出为图片",
   "exportDialogTitle": "导出为图片",
   "scale": "缩放倍数",
   "export": "导出",
   "cancel": "取消",
   "exportSuccess": "成功导出 {{total}} 张图片",
-  "errorExport": "导出图片失败"
+  "errorExport": "导出图片失败",
+  "copySelection": "复制",
+  "copyPageText": "复制本页文本",
+  "selectAllText": "全选文本",
+  "copySuccess": "已复制到剪贴板",
+  "errorCopy": "复制失败",
+  "errorNoText": "本页没有可复制的文本"
 }

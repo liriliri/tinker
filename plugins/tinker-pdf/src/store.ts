@@ -6,12 +6,15 @@ import pdfjsLib from 'pdfjs-dist'
 import clamp from 'licia/clamp'
 import dataUrl from 'licia/dataUrl'
 import convertBin from 'licia/convertBin'
+import range from 'licia/range'
+import splitPath from 'licia/splitPath'
 import i18n from 'i18next'
+import { copyTextToClipboard } from './lib/util'
 
 const STORAGE_SIDEBAR_OPEN = 'sidebarOpen'
 const STORAGE_SIDEBAR_VIEW = 'sidebarView'
 
-export type SidebarView = 'thumbnails' | 'outline'
+type SidebarView = 'thumbnails' | 'outline'
 
 class Store extends BaseStore {
   pdfDoc: PDFDocumentProxy | null = null
@@ -77,7 +80,7 @@ class Store extends BaseStore {
   }
 
   get pages(): number[] {
-    return Array.from({ length: this.numPages }, (_, i) => i + 1)
+    return range(1, this.numPages + 1)
   }
 
   setCurrentPage(page: number) {
@@ -161,6 +164,53 @@ class Store extends BaseStore {
     toast.error(i18n.t(key))
   }
 
+  async copyText(text: string) {
+    if (!text) return
+
+    const copied = await copyTextToClipboard(text)
+    if (copied) {
+      toast.success(i18n.t('copySuccess'))
+    } else {
+      this.showError('errorCopy')
+    }
+  }
+
+  async copyPageText(pageNum: number) {
+    const text = await this.getPageText(pageNum)
+    if (!text.trim()) {
+      this.showError('errorNoText')
+      return
+    }
+
+    await this.copyText(text)
+  }
+
+  /**
+   * Extract the text of a page.
+   *
+   * The text layer only holds the pages that were rendered so far and its DOM
+   * is not line structured, so the text is read from the document itself.
+   */
+  async getPageText(pageNum: number): Promise<string> {
+    if (!this.pdfDoc) return ''
+
+    try {
+      const page = await this.pdfDoc.getPage(pageNum)
+      const content = await page.getTextContent()
+
+      let text = ''
+      for (const item of content.items) {
+        if (!('str' in item)) continue
+        text += item.str
+        if (item.hasEOL) text += '\n'
+      }
+      return text
+    } catch (error) {
+      console.error('Failed to extract page text:', error)
+      return ''
+    }
+  }
+
   async loadPdfFile(filePath: string) {
     this.setLoading(true)
 
@@ -171,7 +221,7 @@ class Store extends BaseStore {
       const pdfDoc = await loadingTask.promise
 
       this.setPdfDoc(pdfDoc)
-      this.setFileName(filePath.split('/').pop() || '')
+      this.setFileName(splitPath(filePath).name)
     } catch (error) {
       console.error('Error loading PDF:', error)
       this.showError('errorLoadPdf')
@@ -217,7 +267,8 @@ class Store extends BaseStore {
       if (result.canceled || !result.filePaths.length) return
 
       const outputDir = result.filePaths[0]
-      const baseName = this.fileName.replace(/\.[^.]+$/, '')
+      const { name, ext } = splitPath(this.fileName)
+      const baseName = name.slice(0, name.length - ext.length)
       const total = this.numPages
 
       this.exportProgress = { current: 0, total }

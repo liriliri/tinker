@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import pdfjsLib from 'pdfjs-dist'
-import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
+import type {
+  PDFDocumentProxy,
+  PDFPageProxy,
+  PageViewport,
+  RenderTask,
+  TextLayer,
+} from 'pdfjs-dist'
 import { tw } from '../../theme'
 import './i18n'
 import { PDF_VIEWER_NS as I18N_NS } from './i18n'
@@ -37,6 +43,8 @@ export interface PdfViewerProps {
   onZoomOut?: () => void
   onResetZoom?: () => void
   onContainerWidthChange?: (width: number) => void
+  /** Render a text layer over each page so its text can be selected and copied */
+  enableTextSelection?: boolean
   className?: string
 }
 
@@ -58,6 +66,7 @@ export default function PdfViewer({
   onZoomOut,
   onResetZoom,
   onContainerWidthChange,
+  enableTextSelection = false,
   className = 'h-full',
 }: PdfViewerProps) {
   const { t } = useTranslation(I18N_NS)
@@ -65,6 +74,8 @@ export default function PdfViewer({
   const pageRefs = useRef<Map<number, HTMLDivElement>>(new Map())
   const canvasRefs = useRef<Map<number, HTMLCanvasElement>>(new Map())
   const renderTasksRef = useRef<Map<number, RenderTask>>(new Map())
+  const textLayerRefs = useRef<Map<number, HTMLDivElement>>(new Map())
+  const textLayerTasksRef = useRef<Map<number, TextLayer>>(new Map())
   const [loadedDoc, setLoadedDoc] = useState<PDFDocumentProxy | null>(null)
   const [fileLoading, setFileLoading] = useState(false)
   const [fileError, setFileError] = useState(false)
@@ -90,6 +101,66 @@ export default function PdfViewer({
       }
     },
     [isControlledScale, onScaleChange]
+  )
+
+  const clearTextLayer = useCallback((pageNum: number) => {
+    const task = textLayerTasksRef.current.get(pageNum)
+    if (task) {
+      textLayerTasksRef.current.delete(pageNum)
+      try {
+        task.cancel()
+      } catch {
+        // ignore
+      }
+    }
+
+    const container = textLayerRefs.current.get(pageNum)
+    if (container) container.innerHTML = ''
+  }, [])
+
+  const clearAllTextLayers = useCallback(() => {
+    const pageNums = new Set([
+      ...textLayerTasksRef.current.keys(),
+      ...textLayerRefs.current.keys(),
+    ])
+    pageNums.forEach(clearTextLayer)
+  }, [clearTextLayer])
+
+  const renderTextLayer = useCallback(
+    async (pageNum: number, page: PDFPageProxy, viewport: PageViewport) => {
+      const container = textLayerRefs.current.get(pageNum)
+      if (!container) return
+
+      clearTextLayer(pageNum)
+
+      // PDF.js places text runs against the page box, so the layer has to use
+      // the very same factor as the canvas it is laid over.
+      const totalScale = viewport.scale * viewport.userUnit
+      container.style.setProperty('--total-scale-factor', String(totalScale))
+
+      const textLayer = new pdfjsLib.TextLayer({
+        textContentSource: page.streamTextContent({
+          includeMarkedContent: true,
+          disableNormalization: true,
+        }),
+        container,
+        viewport,
+      })
+      textLayerTasksRef.current.set(pageNum, textLayer)
+
+      try {
+        await textLayer.render()
+      } catch (err: unknown) {
+        if ((err as { name?: string })?.name !== 'AbortException') {
+          console.error(`Failed to render text layer for page ${pageNum}:`, err)
+        }
+      } finally {
+        if (textLayerTasksRef.current.get(pageNum) === textLayer) {
+          textLayerTasksRef.current.delete(pageNum)
+        }
+      }
+    },
+    [clearTextLayer]
   )
 
   useEffect(() => {
@@ -154,6 +225,7 @@ export default function PdfViewer({
     if (!pdfDoc) {
       setPageStates(new Map())
       renderTasksRef.current.clear()
+      clearAllTextLayers()
       return
     }
 
@@ -181,7 +253,7 @@ export default function PdfViewer({
     return () => {
       cancelled = true
     }
-  }, [pdfDoc, numPages])
+  }, [pdfDoc, numPages, clearAllTextLayers])
 
   useEffect(() => {
     if (!pdfDoc || !containerRef.current) return
@@ -307,6 +379,10 @@ export default function PdfViewer({
           }
           return next
         })
+
+        if (enableTextSelection) {
+          void renderTextLayer(pageNum, page, viewport)
+        }
       } catch (err: unknown) {
         renderTasksRef.current.delete(pageNum)
         if (
@@ -329,7 +405,7 @@ export default function PdfViewer({
         })
       }
     },
-    [pdfDoc, pageStates, scale]
+    [pdfDoc, pageStates, scale, enableTextSelection, renderTextLayer]
   )
 
   useEffect(() => {
@@ -343,6 +419,7 @@ export default function PdfViewer({
       }
     })
     renderTasksRef.current.clear()
+    clearAllTextLayers()
 
     let cancelled = false
 
@@ -375,7 +452,7 @@ export default function PdfViewer({
     return () => {
       cancelled = true
     }
-  }, [pdfDoc, scale])
+  }, [pdfDoc, scale, clearAllTextLayers])
 
   useEffect(() => {
     if (!pdfDoc || !containerRef.current) return
@@ -561,6 +638,15 @@ export default function PdfViewer({
                 >
                   {t('rendering')}
                 </div>
+              )}
+              {enableTextSelection && (
+                <div
+                  ref={(el) => {
+                    if (el) textLayerRefs.current.set(pageNum, el)
+                    else textLayerRefs.current.delete(pageNum)
+                  }}
+                  className="textLayer"
+                />
               )}
             </div>
           )
