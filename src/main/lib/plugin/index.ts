@@ -46,6 +46,9 @@ import {
   callMcpTool,
   getWebContentsPlugin,
   setIgnoreMouseEvents,
+  capturePluginView,
+  hidePluginView,
+  showPluginView,
 } from './view'
 
 export {
@@ -124,6 +127,9 @@ export function init() {
   handleEvent('clearPluginData', clearPluginData)
   handleEvent('clearPluginCache', clearPluginCache)
   handleEvent('preparePluginView', preparePluginView)
+  handleEvent('capturePluginView', capturePluginView)
+  handleEvent('hidePluginView', hidePluginView)
+  handleEvent('showPluginView', showPluginView)
   handleEvent('getRunningPlugins', getRunningPlugins)
   handleEvent('captureScreen', screen.captureScreen)
   handleEvent('getCaptureSources', screen.getCaptureSources)

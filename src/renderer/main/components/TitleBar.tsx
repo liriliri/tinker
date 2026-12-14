@@ -4,6 +4,7 @@ import logo from '../../assets/logo.png'
 import { t } from 'common/util'
 import { useCallback, useEffect, useRef } from 'react'
 import store from '../store'
+import { overlay } from '../lib/overlay'
 import fileUrl from 'licia/fileUrl'
 import isEmpty from 'licia/isEmpty'
 import contextMenu from 'share/renderer/lib/contextMenu'
@@ -15,6 +16,9 @@ export default observer(function Titlebar() {
   useEffect(() => {
     const offShowWin = main.on('showWin', () => inputRef.current?.focus())
     const offPressEsc = main.on('pressEsc', () => {
+      if (overlay.active) {
+        return
+      }
       if (store.plugin) {
         store.closePlugin()
         setTimeout(() => inputRef.current?.focus(), 100)

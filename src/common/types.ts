@@ -174,20 +174,15 @@ export interface IKeyboardEvent {
   shiftKey: boolean
 }
 
-export type IOverlayModalType = 'alert' | 'confirm'
-
-export interface IOverlayNotifyOptions {
-  duration?: number
-  icon?: string
+export interface IPluginViewStill {
+  /** PNG data url of the captured plugin view, null when capture failed */
+  dataUrl: string | null
+  /** Top left of the plugin view in the window */
+  bounds: {
+    x: number
+    y: number
+  }
 }
-
-export interface IOverlayModalRequest {
-  id: string
-  type: IOverlayModalType
-  message: string
-}
-
-export type IOverlayModalResult = boolean | null
 
 export type IpcDragMain = (
   x: number,
@@ -286,16 +281,6 @@ export type IpcRegisterMouse = (type: MouseEventName) => boolean
 export type IpcUnregisterMouse = (type: MouseEventName) => void
 export type IpcRegisterKeyboard = (type: KeyboardEventName) => boolean
 export type IpcUnregisterKeyboard = (type: KeyboardEventName) => void
-export type IpcOverlayNotify = (
-  content: string,
-  options?: IOverlayNotifyOptions
-) => Promise<boolean>
-export type IpcOverlayModal = (
-  request: IOverlayModalRequest
-) => Promise<IOverlayModalResult | undefined>
-export type IpcOverlayModalResult = (
-  id: string,
-  result: IOverlayModalResult
-) => void
-export type IpcOverlayNotifyDone = () => void
-export type IpcOverlayReady = () => void
+export type IpcCapturePluginView = () => Promise<IPluginViewStill | null>
+export type IpcHidePluginView = () => void
+export type IpcShowPluginView = () => void

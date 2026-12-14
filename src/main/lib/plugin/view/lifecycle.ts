@@ -47,6 +47,7 @@ function attachViewToWindow(
   }
   updatePluginTheme(id)
   win.contentView.addChildView(view)
+  view.setVisible(true)
   layoutPlugin(id)
 }
 

@@ -15,6 +15,7 @@ export {
   focusAttachedPluginView,
   layoutPlugin,
 } from './lifecycle'
+export { capturePluginView, hidePluginView, showPluginView } from './snapshot'
 export {
   callPluginMcpTool,
   callMcpTool,

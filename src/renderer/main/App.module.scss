@@ -1,0 +1,15 @@
+.still {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  /* below the modal (1000) and the notification (1005) */
+  z-index: 900;
+  overflow: hidden;
+  background-color: var(--color-bg-container);
+}
+
+.stillImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
