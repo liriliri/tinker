@@ -14,6 +14,7 @@ import find from 'licia/find'
 import trim from 'licia/trim'
 import isArr from 'licia/isArr'
 import isObj from 'licia/isObj'
+import unique from 'licia/unique'
 import LocalStore from 'licia/LocalStore'
 import pkg from '../../../package.json'
 import { sortByName, pinyinMatch, setMainStore } from './lib/util'
@@ -349,7 +350,7 @@ class Store extends BaseStore {
       this.showMarketplace = showMarketplace !== false
       this.searchLocalApps = enabled
       this.plugins = sortByName(plugins)
-      this.apps = sortByName(apps)
+      this.setApps(apps)
       if (!enabled && this.category === 'apps') {
         this.category = 'all'
         storage.set(STORAGE_KEY_CATEGORY, 'all')
@@ -405,6 +406,9 @@ class Store extends BaseStore {
     )
     this.visiblePlugins = this.sortVisiblePlugins(matched, true)
     this.visibleApps = this.apps.filter((app) => pinyinMatch(app.name, filter))
+  }
+  private setApps(apps: IApp[]) {
+    this.apps = unique(sortByName(apps), (a, b) => a.path === b.path)
   }
   private sortVisiblePlugins(plugins: IPlugin[], includeMarketplace: boolean) {
     const installed = plugins.filter((plugin) => !plugin.marketplace)
@@ -477,7 +481,7 @@ class Store extends BaseStore {
     }
     runInAction(() => {
       this.plugins = sortByName(plugins)
-      this.apps = sortByName(apps)
+      this.setApps(apps)
       this.searchLocalApps = apps.length > 0
       this.applyFilter()
     })

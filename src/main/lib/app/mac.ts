@@ -32,28 +32,55 @@ const SHORTCUT_ICON_SIZES: Array<[number, string]> = [
 const DEFAULT_ICNS =
   '/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/GenericApplicationIcon.icns'
 
-const apps: IApp[] = []
+let apps: IApp[] = []
+let scanning: Promise<IApp[]> | null = null
 
 export const getApps: IpcGetApps = async (force = false) => {
   if (!force && !isEmpty(apps)) {
     return apps
   }
 
-  apps.length = 0
-
-  let discoveredApps = await getAppsFromSystemProfiler()
-
-  if (isEmpty(discoveredApps)) {
-    logger.info(
-      'system_profiler returned no apps, falling back to directory scan'
-    )
-    discoveredApps = await getAppsFromDirectoryScan()
+  // Concurrent callers share the same scan, so the app list is never
+  // appended twice and never ends up with duplicated entries.
+  let pending = scanning
+  if (!pending) {
+    pending = scanApps().finally(() => {
+      scanning = null
+    })
+    scanning = pending
   }
 
-  apps.push(...unique(discoveredApps, (a, b) => a.path === b.path))
-  logger.info('final unique apps count:', apps.length)
+  return pending
+}
 
-  return apps
+async function scanApps(): Promise<IApp[]> {
+  try {
+    let discoveredApps = await getAppsFromSystemProfiler()
+
+    if (isEmpty(discoveredApps)) {
+      logger.info(
+        'system_profiler returned no apps, falling back to directory scan'
+      )
+      discoveredApps = await getAppsFromDirectoryScan()
+    }
+
+    const list = unique(discoveredApps, (a, b) => a.path === b.path)
+
+    // A broken scan must not wipe a list that is still valid.
+    if (isEmpty(list) && !isEmpty(apps)) {
+      logger.warn('app scan returned no apps, keeping the previous list')
+      return apps
+    }
+
+    logger.info('final unique apps count:', list.length)
+
+    apps = list
+
+    return apps
+  } catch (e) {
+    logger.warn('failed to scan apps:', e)
+    return apps
+  }
 }
 
 async function getAppsFromSystemProfiler(): Promise<IApp[]> {
