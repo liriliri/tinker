@@ -306,6 +306,19 @@ export const marketplacePlugins: IMarketplacePlugin[] = [
     },
   },
   {
+    id: 'tinker-deepseek-harness',
+    name: 'DeepSeek Harness',
+    description: 'Run the DeepSeek Harness (dsh) web UI inside Tinker',
+    icon: 'tinker-deepseek-harness.png',
+    category: 'dev',
+    locales: {
+      'zh-CN': {
+        name: 'DeepSeek Harness',
+        description: '在 Tinker 内运行 DeepSeek Harness (dsh) Web 界面',
+      },
+    },
+  },
+  {
     id: 'tinker-dictionary',
     name: 'Dictionary',
     description: 'Look up word definitions and translations',
