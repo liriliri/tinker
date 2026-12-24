@@ -1,4 +1,5 @@
 import path from 'path'
+import AdmZip from 'adm-zip'
 import normalizePath from 'licia/normalizePath.js'
 import isWindows from 'licia/isWindows.js'
 
@@ -16,8 +17,8 @@ const everythingUrl =
 
 if (isWindows) {
   await $`curl -Lk ${everythingUrl} > ${dir}/everything-x64.zip`
-  await $`unzip -o ${dir}/everything-x64.zip -d ${dir}/everything`
-  await $`rm ${dir}/everything-x64.zip`
+  new AdmZip(`${dir}/everything-x64.zip`).extractAllTo(`${dir}/everything`, true)
+  await fs.remove(`${dir}/everything-x64.zip`)
 }
 
 // Full npm tree for plugin install/update. Shipped via extraResources so
